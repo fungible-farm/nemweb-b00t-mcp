@@ -59,6 +59,10 @@ def register_download_tool(mcp):
         # Set database path
         db_path = data_dir / db_name
         
+        # Default end_date to today if not specified (update_data cannot take None)
+        if end_date is None:
+            end_date = datetime.now().strftime("%Y%m%d")
+
         # Create handler and download data
         handler = nemweb_current.CurrentFileHandler()
         
@@ -70,10 +74,6 @@ def register_download_tool(mcp):
             db_name=str(db_path),
             print_progress=True  # Show progress during download
         )
-        
-        # Default end_date to today if not specified
-        if end_date is None:
-            end_date = datetime.now().strftime("%Y%m%d")
         
         return {
             'status': 'success',

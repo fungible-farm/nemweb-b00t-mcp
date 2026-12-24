@@ -62,7 +62,7 @@ def register_query_tool(mcp):
             )
         
         # Execute query
-        conn = sqlite3.connect(str(db_path))
+        conn = sqlite3.connect(f"{db_path.resolve().as_uri()}?mode=ro", uri=True)  # read-only, as documented
         conn.row_factory = sqlite3.Row  # Enable column names
         cur = conn.cursor()
         

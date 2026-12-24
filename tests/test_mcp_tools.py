@@ -95,3 +95,24 @@ def test_download_tool_validation():
 
 if __name__ == "__main__":
     pytest.main([__file__, "-v"])
+
+
+def test_query_tool_is_read_only(tmp_path, monkeypatch):
+    """nemweb_query documents a read-only database; writes must fail"""
+    import sqlite3
+    from nemweb_mcp.tools.query import register_query_tool
+
+    monkeypatch.setenv("NEMWEB_DATA_DIR", str(tmp_path))
+    conn = sqlite3.connect(tmp_path / "t.db")
+    conn.execute("CREATE TABLE x (a INTEGER)")
+    conn.execute("INSERT INTO x VALUES (1)")
+    conn.commit()
+    conn.close()
+
+    mcp = MockMCP()
+    register_query_tool(mcp)
+    q = mcp.tools['nemweb_query']
+
+    assert q(sql="SELECT a FROM x", db_name="t.db")['rows'] == [[1]]
+    with pytest.raises(ValueError):
+        q(sql="DELETE FROM x", db_name="t.db")

@@ -18,7 +18,7 @@ import os
 from pathlib import Path
 
 # Initialize FastMCP server
-mcp = FastMCP("nemweb", dependencies=["pandas", "requests"])
+mcp = FastMCP("nemweb")
 
 # Configure data directory
 DATA_DIR = Path(os.getenv("NEMWEB_DATA_DIR", Path.home() / ".b00t" / "data"))
